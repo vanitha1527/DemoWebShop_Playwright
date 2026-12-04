@@ -11,6 +11,9 @@ test('Verify login with valid credentials', async ({ page }) => {
         'vanitha1527@gmail.com',
         'Test@12345'
     );
+    await page.waitForTimeout(2000);
+ console.log('Current URL:', page.url());
+ console.log('Login Error:', await loginPage.errorMessage.textContent().catch(() => 'No error'));
 
     await expect(page).toHaveURL(/\/customer\/info/);
 
