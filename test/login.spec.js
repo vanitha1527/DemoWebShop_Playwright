@@ -1,20 +1,105 @@
+
 const { test, expect } = require('@playwright/test');
+
 const LoginPage = require('../pages/login');
 
-test('Verify login with valid credentials', async ({ page }) => {
+const {
+    Loginhelper,
+    RememberMeHelper,
+    InvalidLoginHelper,
+    ForgotPasswordHelper,
+    LogoutHelper
+} = require('./helper');
 
-    const loginPage = new LoginPage(page);
+// Use an already registered account
+const email = 'Vanitha1527@gmail.com';
+const password = 'Test@12345';
 
-    await loginPage.navigateToLogin();
+test.describe('Login Module', () => {
 
-    await loginPage.login(
-        'vanitha1527@gmail.com',
-        'Test@12345'
-    );
-    await page.waitForTimeout(2000);
- console.log('Current URL:', page.url());
- console.log('Login Error:', await loginPage.errorMessage.textContent().catch(() => 'No error'));
+    // TC-10 Open Login page
+    test('TC-10 Verify Login page', async ({ page }) => {
 
-    await expect(page).toHaveURL(/\/customer\/info/);
+        const login = new LoginPage(page);
+
+        await login.navigateToLogin();
+
+        await expect(login.email).toBeVisible();
+        await expect(login.password).toBeVisible();
+        await expect(login.loginButton).toBeVisible();
+    });
+
+
+    //  Valid Login
+    test('Login with valid credentials', async ({ page }) => {
+
+        const login = new LoginPage(page);
+
+        await login.navigateToLogin();
+
+        await Loginhelper(login, email, password);
+
+        await expect(login.logoutButton).toBeVisible();
+    });
+
+
+    // Invalid Login
+    test('Login with invalid credentials', async ({ page }) => {
+
+        const login = new LoginPage(page);
+
+        await login.navigateToLogin();
+
+        await InvalidLoginHelper(
+            login,
+            'wronguser@gmail.com',
+            'Wrong@123'
+        );
+
+        await expect(login.validationSummary).toBeVisible();
+    });
+
+
+    // Remember Me
+    test('Verify Remember Me', async ({ page }) => {
+
+        const login = new LoginPage(page);
+
+        await login.navigateToLogin();
+
+        await RememberMeHelper(login, email, password);
+
+        await expect(login.logoutButton).toBeVisible();
+    });
+
+
+    //  Forgot Password
+    test('Verify Forgot Password', async ({ page }) => {
+
+        const login = new LoginPage(page);
+
+        await login.navigateToLogin();
+
+        await ForgotPasswordHelper(login, email);
+
+        await expect(login.recoveryResult).toBeVisible();
+    });
+
+
+    //  Logout
+    test('Verify Logout', async ({ page }) => {
+
+        const login = new LoginPage(page);
+
+        await login.navigateToLogin();
+
+        await Loginhelper(login, email, password);
+
+        await expect(login.logoutButton).toBeVisible();
+
+        await LogoutHelper(login);
+
+        await expect(login.loginLink).toBeVisible();
+    });
 
 });

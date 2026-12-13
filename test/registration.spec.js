@@ -1,27 +1,24 @@
 const { test, expect } = require('@playwright/test');
 const RegistrationPage = require('../pages/registration');
+const { Registrationhelper } = require('./helper');
 
-test.describe('Registration Testing', () => {
+test('Register and verify Logout', async ({ page }) => {
 
-    test('Verify registration with valid details', async ({ page }) => {
+    const register = new RegistrationPage(page);
 
-        const registrationData = {
-            firstName: 'Vanitha',
-            lastName: 'S',
-            email: 'vanitha1527@gmail.com',
-            password: 'Test@12345',
-            confirmPassword: 'Test@12345',
-            gender: 'Female'
-        };
+    const data = {
+        gender: 'Female',
+        firstName: 'Vanitha',
+        lastName: 'S',
+        email: `vanitha1519@gmail.com`,
+        password: 'Test@12345',
+        confirmPassword: 'Test@12345'
+    };
 
-        const registrationPage = new RegistrationPage(page);
+    await register.navigateToRegister();
+    await Registrationhelper(page, data);
+    // Click Continue
+    await page.getByRole('button', { name: 'Continue' }).click();
 
-        await registrationPage.navigateToRegister();
-
-        await registrationPage.register(registrationData);
-
-        await expect(registrationPage.successMessage).toBeVisible();
-
-    });
-
+    await expect(page.getByRole('link', { name: 'Log out' })).toBeVisible();
 });

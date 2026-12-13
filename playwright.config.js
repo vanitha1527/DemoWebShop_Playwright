@@ -12,19 +12,18 @@ module.exports = defineConfig({
         ['html', { open: 'never' }],
         ['allure-playwright']
     ],
+use: {
+    baseURL: 'https://demowebshop.tricentis.com',
+    browserName: 'chromium',
+    headless: false,
+    actionTimeout: 15000,
+    navigationTimeout: 60000,
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'retain-on-failure'
+},
 
-    use: {
-        browserName: 'chromium',
-
-        headless: true,
-
-        screenshot: 'only-on-failure',
-
-        video: 'retain-on-failure',
-
-        trace: 'on-first-retry'
-    },
-
+timeout: 60000,
     projects: [
         {
             name: 'chromium',
