@@ -10,7 +10,7 @@ test('Register and verify Logout', async ({ page }) => {
         gender: 'Female',
         firstName: 'Vanitha',
         lastName: 'S',
-        email: `vanitha1519@gmail.com`,
+        email: `vanitha${Date.now()}@gmail.com`,
         password: 'Test@12345',
         confirmPassword: 'Test@12345'
     };

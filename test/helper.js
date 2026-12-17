@@ -1,4 +1,3 @@
-
 async function Registrationhelper(page, registrationData) {
     const gender = page.locator(
         registrationData.gender === 'Male'
@@ -57,26 +56,31 @@ async function NavigateToNotebooksHelper(computersPage) {
     await computersPage.clickComputers();
     await computersPage.clickNotebooks();
 }
+
 async function AddBlueJeansToCartHelper(page, cartPage) {
 
-   await page.getByRole('link', {
-    name: 'Apparel & Shoes',
-    exact: true
-}).first().click();
+    // Directly navigate to Apparel & Shoes category
+    await page.goto(
+        'https://demowebshop.tricentis.com/apparel-shoes',
+        { waitUntil: 'domcontentloaded' }
+    );
 
-    await page.getByRole('link', {
-        name: 'Blue Jeans',
-        exact: true
-    }).click();
+    // Open Blue Jeans product
+    await page.getByRole('link', {name: 'Blue Jeans',exact: true }).click();
 
+    // Add product to cart
     await cartPage.addProductToCart();
 
+    // Open shopping cart
     await cartPage.openShoppingCart();
 
+    // Update quantity
     await cartPage.updateProductQuantity('2');
 
+    // Proceed to checkout
     await cartPage.proceedToCheckout();
 }
+
 async function AddProductToWishlistHelper(wishlistPage) {
     await wishlistPage.navigateToHome();
     await wishlistPage.openProduct();

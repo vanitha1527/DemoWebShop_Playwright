@@ -99,7 +99,24 @@ async openGiftCards() {
         await this.senderEmail.fill(data.senderEmail);
         await this.message.fill(data.message);
     }
-    async fillBillingAddress(data) {
+   
+async fillBillingAddress(data) {
+
+    const addressDropdown = this.page.locator('#billing-address-select');
+
+    if (await addressDropdown.isVisible()) {
+        const selectedAddress = await addressDropdown
+            .locator('option:checked')
+            .textContent();
+
+        if (selectedAddress && !selectedAddress.includes('New Address')) {
+            await this.billingContinue.click();
+            return;
+        }
+
+        await addressDropdown.selectOption({ label: 'New Address' });
+    }
+
     await this.firstName.fill(data.firstName);
     await this.lastName.fill(data.lastName);
     await this.email.fill(data.email);
@@ -113,6 +130,7 @@ async openGiftCards() {
 
     await this.billingContinue.click();
 }
+
 
     async addGiftCard() {
         await this.addToCartButton.first().click();

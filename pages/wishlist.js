@@ -17,11 +17,13 @@ class WishlistPage extends BasePage {
     async navigateToHome() {
         await this.navigate('https://demowebshop.tricentis.com/');
     }
+async openProduct() {
+    await this.navigate(
+        'https://demowebshop.tricentis.com/digital-downloads'
+    );
 
-    async openProduct() {
-        await this.digitalDownloadsLink.click();
-        await this.albumLink.click();
-    }
+    await this.albumLink.click();
+}
 
     async addProductToWishlist() {
         await this.addToWishlistButton.click();

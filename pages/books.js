@@ -12,9 +12,11 @@ class BooksPage extends BasePage {
         await this.navigate('https://demowebshop.tricentis.com/');
     }
 
-    async openBooks() {
-        await this.booksLink.click();
-    }
+   async openBooks() {
+    await this.navigate(
+        'https://demowebshop.tricentis.com/books'
+    );
+}
 
     async getBookNames() {
     await this.bookTitles.first().waitFor({ state: 'visible' });

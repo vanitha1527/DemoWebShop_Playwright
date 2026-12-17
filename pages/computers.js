@@ -18,9 +18,8 @@ class ComputersPage extends BasePage {
     }
 
     async clickComputers() {
-        await this.computersLink.click();
-    }
-
+    await this.computersLink.evaluate(element => element.click());
+}
     async clickNotebooks() {
         await this.notebooksLink.click();
     }
