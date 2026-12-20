@@ -1,5 +1,6 @@
 
-const { test, expect } = require('@playwright/test');
+
+const { test, expect } = require('../fixtures/customFixture');
 const ComputersPage = require('../pages/computers');
 const { NavigateToNotebooksHelper } = require('./helper');
 

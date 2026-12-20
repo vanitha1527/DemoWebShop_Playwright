@@ -1,5 +1,4 @@
-
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../fixtures/customFixture');
 const BooksPage = require('../pages/books');
 const { PrintBookNamesHelper } = require('./helper');
 

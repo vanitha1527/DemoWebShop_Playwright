@@ -81,9 +81,9 @@ async function AddBlueJeansToCartHelper(page, cartPage) {
     await cartPage.proceedToCheckout();
 }
 
-async function AddProductToWishlistHelper(wishlistPage) {
+async function AddProductToWishlistHelper(wishlistPage, productName) {
     await wishlistPage.navigateToHome();
-    await wishlistPage.openProduct();
+    await wishlistPage.openProduct(productName);
     await wishlistPage.addProductToWishlist();
     await wishlistPage.openWishlist();
 }

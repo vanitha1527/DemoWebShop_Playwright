@@ -1,6 +1,5 @@
+const { test, expect } = require('../fixtures/customFixture');
 
-
-const { test, expect } = require('@playwright/test');
 const CartPage = require('../pages/cart');
 const LoginPage = require('../pages/login');
 
@@ -9,37 +8,51 @@ const {
     AddBlueJeansToCartHelper
 } = require('./helper');
 
-test('Blue Jeans Add to Cart and Checkout', async ({ page }) => {
+test('Blue Jeans Add to Cart and Checkout', async ({
+    page,
+    loginData,
+    cartData
+}) => {
 
     const loginPage = new LoginPage(page);
     const cartPage = new CartPage(page);
 
-    // Step 1: Login
+    // Step 1: Verify Excel Cart Data
+    expect(cartData.product).toBe('Blue Jeans');
+
+    // Step 2: Login using Excel Data
     await loginPage.navigateToLogin();
 
-    const email = 'Vanitha1527@gmail.com';
-    const password = 'Test@12345';
+    await Loginhelper(
+        loginPage,
+        loginData.email,
+        loginData.password
+    );
 
-    await Loginhelper(loginPage, email, password);
-
-    // Step 2: Add Blue Jeans and proceed to Checkout
+    // Step 3: Add Blue Jeans to Cart
     await AddBlueJeansToCartHelper(page, cartPage);
 
+    // Step 4: Verify Checkout Page
     await expect(page).toHaveURL(/checkout/);
 
-    // Step 3: Fill Billing Address
-    await cartPage.fillBillingAddress({
-        firstName: 'Vanitha',
-        lastName: 'S',
-        email: email,
-        company: 'ABC Technologies',
-        city: 'Chennai',
-        address1: 'Anna Nagar',
-        address2: '',
-        zipCode: '600040',
-        phone: '9876543210'
-    });
+    // Step 5: Fill Billing Address
+   await cartPage.fillBillingAddress({
 
-    console.log(await page.locator('body').innerText());
+    firstName: cartData.firstName,
+    lastName: cartData.lastName,
+    email: cartData.email,
+    company: cartData.company,
+    city: cartData.city,
+    address1: cartData.address1,
+    address2: '',
+    zipCode: cartData.zipCode,
+    phone: cartData.phone
 
+});
+
+    console.log('Billing Address Filled Successfully');
+
+   await expect(page).toHaveURL(/checkout/);
+
+console.log('Checkout page verified successfully');
 });

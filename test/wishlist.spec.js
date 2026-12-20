@@ -1,13 +1,23 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../fixtures/customFixture');
 const WishlistPage = require('../pages/wishlist');
-const { AddProductToWishlistHelper} = require('./helper');
-test('Add a product to wishlist', async ({ page }) => {
+const { AddProductToWishlistHelper } = require('./helper');
+
+test('Add a product to wishlist', async ({ page, wishlistData }) => {
 
     const wishlistPage = new WishlistPage(page);
 
-    await AddProductToWishlistHelper(wishlistPage);
+    // Add Excel product to Wishlist
+    await AddProductToWishlistHelper(
+        wishlistPage,
+        wishlistData.product
+    );
 
-    // Step 5: Verify product in wishlist
+    // Verify product in Wishlist
     await expect(
-    page.getByRole('link', {name: '3rd Album',exact: true  })).toBeVisible();
+        page.getByRole('link', {
+            name: wishlistData.product,
+            exact: true
+        })
+    ).toBeVisible();
+
 });

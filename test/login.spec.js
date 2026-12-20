@@ -1,5 +1,5 @@
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../fixtures/customFixture');
 
 const LoginPage = require('../pages/login');
 
@@ -10,10 +10,6 @@ const {
     ForgotPasswordHelper,
     LogoutHelper
 } = require('./helper');
-
-// Use an already registered account
-const email = 'Vanitha1527@gmail.com';
-const password = 'Test@12345';
 
 test.describe('Login Module', () => {
 
@@ -30,14 +26,18 @@ test.describe('Login Module', () => {
     });
 
 
-    //  Valid Login
-    test('Login with valid credentials', async ({ page }) => {
+    // Valid Login
+    test('Login with valid credentials', async ({ page, loginData }) => {
 
         const login = new LoginPage(page);
 
         await login.navigateToLogin();
 
-        await Loginhelper(login, email, password);
+        await Loginhelper(
+            login,
+            loginData.email,
+            loginData.password
+        );
 
         await expect(login.logoutButton).toBeVisible();
     });
@@ -61,39 +61,50 @@ test.describe('Login Module', () => {
 
 
     // Remember Me
-    test('Verify Remember Me', async ({ page }) => {
+    test('Verify Remember Me', async ({ page, loginData }) => {
 
         const login = new LoginPage(page);
 
         await login.navigateToLogin();
 
-        await RememberMeHelper(login, email, password);
+        await RememberMeHelper(
+            login,
+            loginData.email,
+            loginData.password
+        );
 
         await expect(login.logoutButton).toBeVisible();
     });
 
 
-    //  Forgot Password
-    test('Verify Forgot Password', async ({ page }) => {
+    // Forgot Password
+    test('Verify Forgot Password', async ({ page, loginData }) => {
 
         const login = new LoginPage(page);
 
         await login.navigateToLogin();
 
-        await ForgotPasswordHelper(login, email);
+        await ForgotPasswordHelper(
+            login,
+            loginData.email
+        );
 
         await expect(login.recoveryResult).toBeVisible();
     });
 
 
-    //  Logout
-    test('Verify Logout', async ({ page }) => {
+    // Logout
+    test('Verify Logout', async ({ page, loginData }) => {
 
         const login = new LoginPage(page);
 
         await login.navigateToLogin();
 
-        await Loginhelper(login, email, password);
+        await Loginhelper(
+            login,
+            loginData.email,
+            loginData.password
+        );
 
         await expect(login.logoutButton).toBeVisible();
 
