@@ -1,4 +1,3 @@
-
 const { test, expect } = require('../fixtures/customFixture');
 
 test('Verify DemoWebShop Excel Test Cases', async ({ manualTestCases }) => {
